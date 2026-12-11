@@ -1,5 +1,5 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/kluaneitdospunto/public_html/HSE
-    - /bin/cp -R . $DEPLOYPATH
+    - export DEPLOYPATH=/home/kluaneitdospunto/public_html/HSE/
+    - /bin/cp -R ./* $DEPLOYPATH
