@@ -15,6 +15,7 @@ $('#btn_validate').click(function() {
 
 
 // FUNCIÓN DE VALIDACIÓN
+// FUNCIÓN DE VALIDACIÓN
 function validar_ci() {
 
     let ci = $('#ci_colaborador').val().trim();
@@ -31,10 +32,16 @@ function validar_ci() {
         return;
     }
 
+    // VALIDAR AUTORIZACIÓN DE DATOS
+    if (!$('#acepto').is(':checked')) {
+        mensaje('warning', 'Debe aceptar el uso de sus datos personales para participar en la campaña');
+        $('#acepto').focus();
+        return;
+    }
+
     login_consulta(ci);
 
 }
-
 
 
 

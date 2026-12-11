@@ -7,6 +7,9 @@ $pk_persona = $_SESSION['PK_persona'] ?? null;
 $usuario   = $_SESSION['usuario'] ?? null;
 $ci        = $_SESSION['ci'] ?? null;
 
+
+
+
 // Evitar caché del navegador
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 header("Pragma: no-cache");
@@ -14,7 +17,13 @@ header("Pragma: no-cache");
 // Validar sesión
 if (!$pk_persona) {
     http_response_code(401);
+
+    header('Location: ../public/web.php?ruta=home');
+    
     exit('Sesión no válida');
+
+    
+ 
 }
 
 // Restricción de acceso directo

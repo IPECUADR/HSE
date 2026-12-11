@@ -21,6 +21,7 @@ $rutas = [
     // Sistema
     'home'           => 'home.control.php',
     'arbol' => 'arbol.control.php',
+     'Salir' => 'log_out.control.php',
    
     
 ];
