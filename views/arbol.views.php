@@ -122,40 +122,7 @@
                 <circle class="luz-arbol luz-blanca" cx="352" cy="340" r="4"/>
             </svg>
        <div id="reglas_bombillos">
-            <!-- 10 Bombillos + 1 Estrella superior -->
-            <button type="button" class="bombillo bombillo-rojo" data-bombillo="1" data-dia="14" data-img="../img/regla-01.png" aria-label="Bombillo día 14">
-                <span class="bombillo-numero">14</span>
-            </button>
-            <button type="button" class="bombillo bombillo-azul" data-bombillo="2" data-dia="15" data-img="../img/regla-02.png" aria-label="Bombillo día 15">
-                <span class="bombillo-numero">15</span>
-            </button>
-            <button type="button" class="bombillo bombillo-dorado" data-bombillo="3" data-dia="16" data-img="../img/regla-03.png" aria-label="Bombillo día 16">
-                <span class="bombillo-numero">16</span>
-            </button>
-            <button type="button" class="bombillo bombillo-dorado" data-bombillo="4" data-dia="17" data-img="../img/regla-04.png" aria-label="Bombillo día 17">
-                <span class="bombillo-numero">17</span>
-            </button>
-            <button type="button" class="bombillo bombillo-rojo" data-bombillo="5" data-dia="18" data-img="../img/regla-05.png" aria-label="Bombillo día 18">
-                <span class="bombillo-numero">18</span>
-            </button>
-            <button type="button" class="bombillo bombillo-azul" data-bombillo="6" data-dia="19" data-img="../img/regla-06.png" aria-label="Bombillo día 19">
-                <span class="bombillo-numero">19</span>
-            </button>
-            <button type="button" class="bombillo bombillo-azul" data-bombillo="7" data-dia="20" data-img="../img/regla-07.png" aria-label="Bombillo día 20">
-                <span class="bombillo-numero">20</span>
-            </button>
-            <button type="button" class="bombillo bombillo-rojo" data-bombillo="8" data-dia="21" data-img="../img/regla-08.png" aria-label="Bombillo día 21">
-                <span class="bombillo-numero">21</span>
-            </button>
-            <button type="button" class="bombillo bombillo-dorado" data-bombillo="9" data-dia="22" data-img="../img/regla-09.png" aria-label="Bombillo día 22">
-                <span class="bombillo-numero">22</span>
-            </button>
-            <button type="button" class="bombillo bombillo-rojo" data-bombillo="10" data-dia="23" data-img="../img/regla-10.png" aria-label="Bombillo día 23">
-                <span class="bombillo-numero">23</span>
-            </button>
-            <button type="button" class="bombillo estrella" data-bombillo="11" data-dia="24" aria-label="Estrella día 24">
-                <span class="bombillo-numero">★</span>
-            </button>
+           
      </div>       
         </div>
 

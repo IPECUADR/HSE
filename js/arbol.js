@@ -187,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         modalTituloFecha.innerHTML = `
             <i class="bi bi-gift-fill me-1"></i>
-            ${dia} de diciembre
+            ${dia} de Campaña de Seguridad 2024
         `;
 
         const inputFk = document.getElementById('inputFkRegla');
