@@ -192,16 +192,56 @@ body {
 
 
 /* Estado 2: inversión del color del bombillo */
+/* Estado 2: imagen de la regla como fondo */
+
+/* ==========================================
+   ESTADO 2: COMPROMISO CON IMAGEN
+   ========================================== */
+
 .bombillo-invertido {
     background-color: #fff !important;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+
+    border: 3px solid #fff !important;
 
     box-shadow:
-        inset 0 0 0 3px currentColor,
-        0 3px 10px rgba(0, 0, 0, .15);
+        inset 0 0 0 2px rgba(255, 255, 255, .35),
+        0 3px 10px rgba(0, 0, 0, .25);
+
+    overflow: visible;
 }
+
+/* Ocultar número cuando existe imagen */
+.bombillo-invertido .bombillo-numero {
+    display: none;
+}
+
+/* Borde según color del bombillo */
+.bombillo-rojo.bombillo-invertido {
+    border-color: #c8102e !important;
+}
+
+.bombillo-azul.bombillo-invertido {
+    border-color: #0056b3 !important;
+}
+
+.bombillo-dorado.bombillo-invertido {
+    border-color: #d4af37 !important;
+}
+
+/* Efecto hover */
+.bombillo-invertido:hover:not(:disabled) {
+    transform: translate(-50%, -50%) scale(1.14);
+
+    box-shadow:
+        0 0 18px rgba(255, 215, 0, .65),
+        0 8px 18px rgba(0, 0, 0, .30);
+
+    z-index: 5;
+}
+
 
 .bombillo-rojo.bombillo-invertido {
     color: var(--color-navidad);
@@ -215,10 +255,6 @@ body {
     color: #8f6b00;
 }
 
-.bombillo-invertido .bombillo-numero {
-    color: inherit;
-    text-shadow: none;
-}
 
 
 

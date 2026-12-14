@@ -9,13 +9,15 @@ $(document).ready(function () {
 // =============================================
 
 
+
+
+
 function carga_bombillos_p() {
 
     $('#reglas_bombillos').empty();
 
     let dia = 0;
     let total = 0;
-    let completados = 0;
     let compromisos = 0;
 
     let colores = [
@@ -26,7 +28,7 @@ function carga_bombillos_p() {
 
     $.post('../db/cg_bombillos_p.php', function (r) {
 
-        console.log(r);
+        console.log('Respuesta PHP:', r);
 
         if (r.err) {
             mensaje('warning', r.msg || 'No se pudieron cargar los bombillos');
@@ -40,11 +42,8 @@ function carga_bombillos_p() {
                 dia++;
                 total++;
 
-                // CONTAR ESTADOS
-                if (item.status_rp == 1) {
-                    completados++;
-                }
-                else if (item.status_rp == 2) {
+                // CONTAR COMPROMISOS
+                if (item.status_rp == 2) {
                     compromisos++;
                 }
 
@@ -54,44 +53,79 @@ function carga_bombillos_p() {
                 // ESTADO VISUAL
                 let estado = '';
 
-                if (item.status_rp == 1) {
-                    estado = 'completada';
-                }
-                else if (item.status_rp == 2) {
+                if (item.status_rp == 2) {
+
+                    // COMPROMISO REGISTRADO
                     estado = color + ' bombillo-invertido';
-                }
-                else {
+
+                } else {
+
+                    // NULL = PENDIENTE
                     estado = color;
+
                 }
 
-                $('#reglas_bombillos').append(`
+                // RUTA DE IMAGEN
+                let imagen = '';
+
+                if (item.status_rp == 2 && item.img_regla) {
+
+                    imagen = String(item.img_regla).trim();
+
+                }
+
+                // CREAR BOMBILLO
+                let $bombillo = $(`
                     <button type="button"
                         class="bombillo ${estado}"
                         data-bombillo="${item.id}"
                         data-dia="${dia}"
                         data-regla="${item.regla_text || ''}"
                         data-fecha="${item.fc_aut_rg_rp || ''}"
-                        data-img="${item.img_regla}"
+                        data-img="${imagen}"
                         data-estado="${item.status_rp ?? 0}"
                         data-compromiso="${$('<div>').text(item.compromiso_rp || '').html()}"
                         aria-label="Bombillo día ${dia}">
 
                         <span class="bombillo-numero">${dia}</span>
+
                     </button>
                 `);
+
+                // APLICAR IMAGEN DE FONDO
+                if (imagen !== '') {
+
+                    $bombillo.css({
+                        'background-image': 'url("' + imagen + '")',
+                        'background-size': 'cover',
+                        'background-position': 'center',
+                        'background-repeat': 'no-repeat'
+                    });
+
+                }
+
+                // AGREGAR AL ÁRBOL
+                $('#reglas_bombillos').append($bombillo);
+
+                // DEPURACIÓN
+                console.log({
+                    dia: dia,
+                    id: item.id,
+                    estado: item.status_rp,
+                    imagen: imagen
+                });
 
             }
 
         });
 
         // ACTUALIZAR PROGRESO
-        actualizar_progreso(total, completados, compromisos);
+        actualizar_progreso(total, 0, compromisos);
 
         console.log({
             total: total,
-            completados: completados,
             compromisos: compromisos,
-            atendidos: completados + compromisos
+            pendientes: total - compromisos
         });
 
     }, 'json').fail(function (xhr, status, error) {
@@ -104,6 +138,7 @@ function carga_bombillos_p() {
     });
 
 }
+
 
 
 // ACTUALIZAR BARRA DE PROGRESO
@@ -183,11 +218,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         raspando = false;
         yaRevelado = false;
-        ultimoPunto = null;
+        ultimoPunto = null; 
 
         modalTituloFecha.innerHTML = `
             <i class="bi bi-gift-fill me-1"></i>
-            ${dia} de Campaña de Seguridad 2024
+            ${dia} de Campaña de Seguridad 2026
         `;
 
         const inputFk = document.getElementById('inputFkRegla');
