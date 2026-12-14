@@ -13,7 +13,7 @@ function carga_bombillos_p() {
 
     $('#reglas_bombillos').empty();
 
-    let dia = 13;
+    let dia = 0;
     let total = 0;
     let completados = 0;
     let compromisos = 0;
@@ -602,4 +602,3 @@ $('#btnGuardar').click(function (e) {
 
 
   }
-
