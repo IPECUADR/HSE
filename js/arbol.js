@@ -18,6 +18,7 @@ function carga_bombillos_p() {
 
     let dia = 0;
     let total = 0;
+    let completados = 0;
     let compromisos = 0;
 
     let colores = [
@@ -28,7 +29,7 @@ function carga_bombillos_p() {
 
     $.post('../db/cg_bombillos_p.php', function (r) {
 
-        console.log('Respuesta PHP:', r);
+        console.log(r);
 
         if (r.err) {
             mensaje('warning', r.msg || 'No se pudieron cargar los bombillos');
@@ -42,7 +43,7 @@ function carga_bombillos_p() {
                 dia++;
                 total++;
 
-                // CONTAR COMPROMISOS
+                // CONTAR ESTADOS
                 if (item.status_rp == 2) {
                     compromisos++;
                 }
@@ -52,45 +53,44 @@ function carga_bombillos_p() {
 
                 // ESTADO VISUAL
                 let estado = '';
+                let fondo = '';
 
                 if (item.status_rp == 2) {
+
                     estado = color + ' bombillo-invertido';
+
                 } else {
+
                     estado = color;
+
                 }
 
-                // CONSERVAR IMAGEN PARA EL MODAL
+                // CONSERVAR RUTA DE IMAGEN PARA EL MODAL
                 let imagen = item.img_regla || '';
 
                 // CREAR BOMBILLO
-                let $bombillo = $(`
+                $('#reglas_bombillos').append(`
                     <button type="button"
-                        class="bombillo ${estado}">
+                        class="bombillo ${estado}"
+                        data-bombillo="${item.id}"
+                        data-dia="${dia}"
+                        data-regla="${item.regla_text || ''}"
+                        data-fecha="${item.fc_aut_rg_rp || ''}"
+                        data-img="${imagen}"
+                        data-estado="${item.status_rp ?? 0}"
+                        data-compromiso="${$('<div>').text(item.compromiso_rp || '').html()}"
+                        aria-label="Bombillo día ${dia}"
+                        style="${fondo}">
 
                         <span class="bombillo-numero">${dia}</span>
 
                     </button>
                 `);
 
-                // ASIGNAR ATRIBUTOS DATA
-                $bombillo.attr({
+                // APLICAR IMAGEN SOLO A ESTADO 2
+                if (item.status_rp == 2 && imagen.trim() !== '') {
 
-                    'data-bombillo': item.id,
-                    'data-dia': dia,
-                    'data-regla': item.regla_text || '',
-                    'data-fecha': item.fc_aut_rg_rp || '',
-                    'data-img': imagen,
-                    'data-estado': item.status_rp ?? '',
-                    'data-compromiso': item.compromiso_rp || '',
-
-                    'aria-label': 'Bombillo día ' + dia
-
-                });
-
-                // IMAGEN COMO FONDO SOLO PARA ESTADO 2
-                if (item.status_rp == 2 && imagen !== '') {
-
-                    $bombillo.css({
+                    $('#reglas_bombillos button:last').css({
                         'background-image': 'url("' + imagen + '")',
                         'background-size': 'cover',
                         'background-position': 'center',
@@ -99,28 +99,18 @@ function carga_bombillos_p() {
 
                 }
 
-                // AGREGAR AL ÁRBOL
-                $('#reglas_bombillos').append($bombillo);
-
-                // DEPURACIÓN
-                console.log({
-                    dia: dia,
-                    id: item.id,
-                    estado: item.status_rp,
-                    imagen: imagen
-                });
-
             }
 
         });
 
         // ACTUALIZAR PROGRESO
-        actualizar_progreso(total, 0, compromisos);
+        actualizar_progreso(total, completados, compromisos);
 
         console.log({
             total: total,
+            completados: completados,
             compromisos: compromisos,
-            pendientes: total - compromisos
+            atendidos: completados + compromisos
         });
 
     }, 'json').fail(function (xhr, status, error) {
