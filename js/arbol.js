@@ -54,46 +54,41 @@ function carga_bombillos_p() {
                 let estado = '';
 
                 if (item.status_rp == 2) {
-
-                    // COMPROMISO REGISTRADO
                     estado = color + ' bombillo-invertido';
-
                 } else {
-
-                    // NULL = PENDIENTE
                     estado = color;
-
                 }
 
-                // RUTA DE IMAGEN
-                let imagen = '';
-
-                if (item.status_rp == 2 && item.img_regla) {
-
-                    imagen = String(item.img_regla).trim();
-
-                }
+                // CONSERVAR IMAGEN PARA EL MODAL
+                let imagen = item.img_regla || '';
 
                 // CREAR BOMBILLO
                 let $bombillo = $(`
                     <button type="button"
-                        class="bombillo ${estado}"
-                        data-bombillo="${item.id}"
-                        data-dia="${dia}"
-                        data-regla="${item.regla_text || ''}"
-                        data-fecha="${item.fc_aut_rg_rp || ''}"
-                        data-img="${imagen}"
-                        data-estado="${item.status_rp ?? 0}"
-                        data-compromiso="${$('<div>').text(item.compromiso_rp || '').html()}"
-                        aria-label="Bombillo día ${dia}">
+                        class="bombillo ${estado}">
 
                         <span class="bombillo-numero">${dia}</span>
 
                     </button>
                 `);
 
-                // APLICAR IMAGEN DE FONDO
-                if (imagen !== '') {
+                // ASIGNAR ATRIBUTOS DATA
+                $bombillo.attr({
+
+                    'data-bombillo': item.id,
+                    'data-dia': dia,
+                    'data-regla': item.regla_text || '',
+                    'data-fecha': item.fc_aut_rg_rp || '',
+                    'data-img': imagen,
+                    'data-estado': item.status_rp ?? '',
+                    'data-compromiso': item.compromiso_rp || '',
+
+                    'aria-label': 'Bombillo día ' + dia
+
+                });
+
+                // IMAGEN COMO FONDO SOLO PARA ESTADO 2
+                if (item.status_rp == 2 && imagen !== '') {
 
                     $bombillo.css({
                         'background-image': 'url("' + imagen + '")',
@@ -138,6 +133,48 @@ function carga_bombillos_p() {
     });
 
 }
+
+
+// ==========================================
+// ABRIR MODAL AL SELECCIONAR UN BOMBILLO
+// ==========================================
+
+$(document)
+    .off('click', '#reglas_bombillos .bombillo')
+    .on('click', '#reglas_bombillos .bombillo', function () {
+
+        let btn = this;
+
+        // RECUPERAR DATOS DEL BOMBILLO
+        let dia = btn.dataset.dia;
+        let id = btn.dataset.bombillo;
+        let imagen = btn.dataset.img || '';
+
+        console.log('DATOS DEL MODAL:', {
+            dia: dia,
+            id: id,
+            imagen: imagen
+        });
+
+        // CARGAR IMAGEN EN EL MODAL
+        if (imagen !== '') {
+
+            $('#reglaImagen').attr('src', imagen);
+
+        } else {
+
+            $('#reglaImagen').removeAttr('src');
+
+        }
+
+  
+
+        // MOSTRAR MODAL
+        bootstrap.Modal
+            .getOrCreateInstance(document.getElementById('modalRaspa'))
+            .show();
+
+    });
 
 
 
